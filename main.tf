@@ -7,6 +7,7 @@ module "labels" {
   managedby   = var.managedby
 }
 
+
 data "google_client_config" "current" {}
 
 /******************************************

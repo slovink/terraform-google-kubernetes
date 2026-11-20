@@ -41,7 +41,7 @@ module "gke" {
   region             = "asia-northeast1"
   image_type         = "UBUNTU_CONTAINERD"
   location           = "asia-northeast1"
-  min_master_version = "1.31.6-gke.1064001"
+  min_master_version = "1.35.5-gke.1057002"
   network            = module.vpc.vpc_id
   subnetwork         = module.subnet.subnet_id
   service_account    = module.Service-account.account_email
