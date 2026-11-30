@@ -1,12 +1,10 @@
 provider "google" {
-  project = "slovink-hyperscaler"
-  region  = "asia-northeast1"
-  zone    = "asia-northeast1-a"
+  project = var.project_id
+  region  = var.region
 }
 
-
 module "vpc" {
-  source                                    = "git::git@github.com:slovink/gcp-terraform-gcp-vpc.git?ref=1.0.0"
+  source                                    = "git::git@github.com:slovink/terraform-google-network.git?ref=feature/upgrade-repo"
   name                                      = "app"
   environment                               = "test"
   routing_mode                              = "REGIONAL"
@@ -14,7 +12,7 @@ module "vpc" {
 }
 
 module "subnet" {
-  source        = "git@github.com:slovink/terraform-gcp-subnet.git?ref=1.0.0"
+  source        = "git@github.com:slovink/terraform-gcp-subnet.git?ref=1.0.0-33"
   name          = "app"
   environment   = "test"
   subnet_names  = ["subnet-a"]

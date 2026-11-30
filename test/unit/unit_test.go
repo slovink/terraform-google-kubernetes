@@ -14,27 +14,25 @@ import (
 )
 
 func TestKubernetesPlan(t *testing.T) {
+	t.Parallel()
+
 	project := strings.TrimSpace(os.Getenv("GOOGLE_PROJECT"))
-	if project == "" {
-		t.Fatal("GOOGLE_PROJECT set karo")
-	}
+	require.NotEmpty(t, project, "GOOGLE_PROJECT set karo")
 
 	network := strings.TrimSpace(os.Getenv("GOOGLE_NETWORK"))
-	if network == "" {
-		t.Fatal("GOOGLE_NETWORK set karo")
-	}
+	require.NotEmpty(t, network, "GOOGLE_NETWORK set karo")
 
 	subnetwork := strings.TrimSpace(os.Getenv("GOOGLE_SUBNETWORK"))
-	if subnetwork == "" {
-		t.Fatal("GOOGLE_SUBNETWORK set karo")
-	}
+	require.NotEmpty(t, subnetwork, "GOOGLE_SUBNETWORK set karo")
+
+	name := "ut-" + strings.ToLower(random.UniqueId())
 
 	opts := terraform.WithDefaultRetryableErrors(t, &terraform.Options{
-		TerraformDir: "../../",
+		TerraformDir: "../../_example",
 
 		Vars: map[string]interface{}{
-			"name":         "ut-" + strings.ToLower(random.UniqueId()),
-			"environment": "unit",
+			"name":         name,
+			"environment":   "unit",
 			"project_id":   project,
 			"region":       "asia-northeast1",
 			"location":     "asia-northeast1",
@@ -43,7 +41,7 @@ func TestKubernetesPlan(t *testing.T) {
 		},
 	})
 
-	// Init + plan only. No apply, so resources are not created.
+	// Init + Plan only. No resources are created.
 	plan := terraform.InitAndPlanAndShowWithStruct(t, opts)
 
 	counts := map[string]int{}
@@ -52,7 +50,7 @@ func TestKubernetesPlan(t *testing.T) {
 		counts[res.Type]++
 	}
 
-	t.Logf("planned resources: %v", counts)
+	t.Logf("Planned resources: %v", counts)
 
 	require.Greater(
 		t,
@@ -72,5 +70,6 @@ func TestKubernetesPlan(t *testing.T) {
 		t,
 		counts["google_container_cluster"],
 		1,
+		"GKE cluster kam se kam 1 hona chahiye",
 	)
 }
